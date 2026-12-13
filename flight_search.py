@@ -53,10 +53,17 @@ def date_pairs(cfg):
     start, end = (dt.date.fromisoformat(d) for d in cfg["trip"]["depart_between"])
     today = dt.date.today()
     lengths = cfg["trip"].get("trip_length_days")
+    ret_window = cfg["trip"].get("return_between")
     pairs = []
     day = max(start, today + dt.timedelta(days=1))
     while day <= end:
-        if lengths:
+        if ret_window:
+            r0, r1 = (dt.date.fromisoformat(d) for d in ret_window)
+            r = max(r0, day)
+            while r <= r1:
+                pairs.append((day.isoformat(), r.isoformat()))
+                r += dt.timedelta(days=1)
+        elif lengths:
             for n in range(lengths[0], lengths[1] + 1):
                 pairs.append((day.isoformat(), (day + dt.timedelta(days=n)).isoformat()))
         else:

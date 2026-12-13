@@ -1,15 +1,16 @@
 # Your flight criteria. Edit this file to change what the search looks for.
 
 trip:
-  from: BER                 # departure airport code(s), comma-separated, e.g. "BER,HAM"
-  to: KTM                   # arrival airport code(s), e.g. "KTM"
+  from: FRA                 # departure airport code(s), comma-separated, e.g. "FRA,MUC"
+  to: KTM                   # arrival airport code(s)
   # Earliest and latest day you are willing to leave (YYYY-MM-DD)
-  depart_between: ["2027-03-01", "2027-03-10"]
-  # Trip length in days [min, max]. Remove this line (or set to null) for one-way.
-  trip_length_days: [14, 21]
+  depart_between: ["2027-02-05", "2027-02-08"]
+  # Earliest and latest day for the return flight.
+  # Instead, you can use trip_length_days: [min, max]. Remove both for one-way.
+  return_between: ["2027-02-25", "2027-02-27"]
 
 passengers:
-  adults: 1
+  adults: 2
   children: 0
   infants_in_seat: 0
   infants_on_lap: 0
@@ -18,7 +19,7 @@ passengers:
 cabin: economy              # economy, premium_economy, business, first
 
 budget:
-  max_price: 900            # total ticket price, in the currency below
+  max_price: 2000           # total price for ALL passengers, round trip, in the currency below
   currency: EUR
 
 limits:
@@ -27,7 +28,7 @@ limits:
   min_layover_hours: 1      # shortest layover you accept (to make connections)
   max_total_travel_hours: 30  # whole journey door to door, one direction
   # Optional: depart only between these hours, 0-23 (remove to allow any time)
-  depart_hours: [6, 23]
+  # depart_hours: [6, 23]
   # Optional: only these airlines (IATA codes or STAR_ALLIANCE/SKYTEAM/ONEWORLD)
   include_airlines: []
   # Optional: never these airlines (can't be used together with include_airlines)
@@ -41,6 +42,6 @@ alerts:
   min_improvement: 10
 
 schedule:
-  stop_after: "2027-02-28"  # stop searching after this date (YYYY-MM-DD)
+  stop_after: "2027-02-04"  # stop searching after this date (YYYY-MM-DD)
   # The free SerpApi plan has a monthly search limit (about 250). Runs every 8 hours x 2 searches = ~180 a month.
   max_searches_per_run: 2
