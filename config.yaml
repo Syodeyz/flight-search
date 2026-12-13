@@ -34,9 +34,10 @@ limits:
   exclude_airlines: []
 
 alerts:
-  email_to: you@example.com  # where to send alerts (can also be set as a GitHub secret ALERT_TO)
+  method: telegram          # telegram or email
+  email_to: you@example.com  # only used when method is email
   max_flights_per_email: 5
-  # Only email a "better" flight if it is at least this much cheaper than the best one already sent
+  # Only send a "better" flight if it is at least this much cheaper than the best one already sent
   min_improvement: 10
 
 schedule:

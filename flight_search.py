@@ -1,13 +1,14 @@
 """Search Google Flights (via SerpApi) for flights that match config.yaml
-and email new or better matches.
+and send new or better matches to Telegram (or email).
 
 Environment variables (set as GitHub secrets):
-  SERPAPI_KEY         your SerpApi key
-  GMAIL_ADDRESS       the Gmail address that sends the alert
-  GMAIL_APP_PASSWORD  a Gmail app password (not your normal password)
-  ALERT_TO            optional, overrides alerts.email_to in config.yaml
+  SERPAPI_KEY          your SerpApi key
+  TELEGRAM_BOT_TOKEN   token from @BotFather
+  TELEGRAM_CHAT_ID     your chat id with the bot
+Optional, for email instead of Telegram:
+  GMAIL_ADDRESS, GMAIL_APP_PASSWORD, ALERT_TO
 
-Run locally without sending email:  python flight_search.py --dry-run
+Run locally without sending anything:  python flight_search.py --dry-run
 """
 
 import argparse
@@ -154,7 +155,7 @@ def search(cfg, depart, ret):
 
 
 def pick_alerts(cfg, state, matches):
-    """New matches that are worth emailing: first ever, or cheaper than what was sent before."""
+    """New matches that are worth sending: first ever, or cheaper than what was sent before."""
     best = state.get("best_sent_price")
     gap = cfg["alerts"].get("min_improvement", 0)
     out = []
@@ -195,6 +196,39 @@ def render_email(cfg, flights, best_before):
         + "".join(rows) + f"</table>{note}"
     )
     return subject, "\n".join(text), html
+
+
+def render_telegram(cfg, flights, best_before):
+    cur = cfg["budget"].get("currency", "EUR")
+    t = cfg["trip"]
+    if best_before is None:
+        head = f"✈️ <b>{len(flights)} flight(s) {escape(t['from'])}→{escape(t['to'])} match your criteria</b>"
+    else:
+        head = f"✈️ <b>Better price {escape(t['from'])}→{escape(t['to'])}: {flights[0]['price']} {cur}</b> (was {best_before})"
+    parts = [head]
+    for f in flights:
+        dates = f["depart_date"] + (f" → {f['return_date']}" if f["return_date"] else " (one-way)")
+        lay = ", ".join(f["layovers"]) or "nonstop"
+        parts.append(
+            f"<b>{f['price']} {cur}</b> · {escape(dates)}\n"
+            f"{escape(f['route'])} · {escape(f['airlines'])}\n"
+            f"Out: {escape(f['departs'])} → {escape(f['arrives'])} ({f['total_hours']} h)\n"
+            f"Layovers: {escape(lay)}\n"
+            f"<a href=\"{escape(f['link'])}\">View on Google Flights</a>"
+        )
+    parts.append("<i>Round-trip prices include the return flight.</i>")
+    return "\n\n".join(parts)[:4000]
+
+
+def send_telegram(text):
+    r = requests.post(
+        f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
+        json={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text,
+              "parse_mode": "HTML", "disable_web_page_preview": True},
+        timeout=30,
+    )
+    if not r.ok:
+        sys.exit(f"Telegram error {r.status_code}: {r.text}")
 
 
 def send_email(cfg, subject, text, html):
@@ -241,19 +275,28 @@ def main():
         matches += found
 
     alerts = pick_alerts(cfg, state, matches)
-    print(f"{len(matches)} matches this run, {len(alerts)} worth emailing")
+    print(f"{len(matches)} matches this run, {len(alerts)} worth sending")
     if not alerts:
         if not args.dry_run:
             save_state(state)
         return
 
-    subject, text, html = render_email(cfg, alerts, state.get("best_sent_price"))
-    if args.dry_run:
-        print("\n" + subject + "\n" + text)
-        return
-
-    send_email(cfg, subject, text, html)
-    print("Email sent.")
+    best_before = state.get("best_sent_price")
+    use_telegram = cfg["alerts"].get("method", "telegram") == "telegram"
+    if use_telegram:
+        msg = render_telegram(cfg, alerts, best_before)
+        if args.dry_run:
+            print("\n" + msg)
+            return
+        send_telegram(msg)
+        print("Telegram message sent.")
+    else:
+        subject, text, html = render_email(cfg, alerts, best_before)
+        if args.dry_run:
+            print("\n" + subject + "\n" + text)
+            return
+        send_email(cfg, subject, text, html)
+        print("Email sent.")
     for m in alerts:
         state["sent"][m["key"]] = m["price"]
     best = state.get("best_sent_price")
