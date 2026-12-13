@@ -26,7 +26,7 @@ limits:
   max_stops: 1              # 0 = nonstop only, 1, 2, or "any"
   max_layover_hours: 6      # longest single layover/transit you accept
   min_layover_hours: 1      # shortest layover you accept (to make connections)
-  max_total_travel_hours: 30  # whole journey door to door, one direction
+  max_total_travel_hours: 16  # whole journey door to door, one direction
   # Optional: depart only between these hours, 0-23 (remove to allow any time)
   # depart_hours: [6, 23]
   # Optional: only these airlines (IATA codes or STAR_ALLIANCE/SKYTEAM/ONEWORLD)
