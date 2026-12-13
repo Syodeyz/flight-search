@@ -1,0 +1,45 @@
+# Your flight criteria. Edit this file to change what the search looks for.
+
+trip:
+  from: BER                 # departure airport code(s), comma-separated, e.g. "BER,HAM"
+  to: KTM                   # arrival airport code(s), e.g. "KTM"
+  # Earliest and latest day you are willing to leave (YYYY-MM-DD)
+  depart_between: ["2027-03-01", "2027-03-10"]
+  # Trip length in days [min, max]. Remove this line (or set to null) for one-way.
+  trip_length_days: [14, 21]
+
+passengers:
+  adults: 1
+  children: 0
+  infants_in_seat: 0
+  infants_on_lap: 0
+  carry_on_bags: 0
+
+cabin: economy              # economy, premium_economy, business, first
+
+budget:
+  max_price: 900            # total ticket price, in the currency below
+  currency: EUR
+
+limits:
+  max_stops: 1              # 0 = nonstop only, 1, 2, or "any"
+  max_layover_hours: 6      # longest single layover/transit you accept
+  min_layover_hours: 1      # shortest layover you accept (to make connections)
+  max_total_travel_hours: 30  # whole journey door to door, one direction
+  # Optional: depart only between these hours, 0-23 (remove to allow any time)
+  depart_hours: [6, 23]
+  # Optional: only these airlines (IATA codes or STAR_ALLIANCE/SKYTEAM/ONEWORLD)
+  include_airlines: []
+  # Optional: never these airlines (can't be used together with include_airlines)
+  exclude_airlines: []
+
+alerts:
+  email_to: you@example.com  # where to send alerts (can also be set as a GitHub secret ALERT_TO)
+  max_flights_per_email: 5
+  # Only email a "better" flight if it is at least this much cheaper than the best one already sent
+  min_improvement: 10
+
+schedule:
+  stop_after: "2027-02-28"  # stop searching after this date (YYYY-MM-DD)
+  # The free SerpApi plan has a monthly search limit (about 250). Runs every 8 hours x 2 searches = ~180 a month.
+  max_searches_per_run: 2
