@@ -1,5 +1,10 @@
 # Flight search alerts
 
+**The live version runs on Cloudflare Workers: see [`worker/README.md`](worker/README.md).**
+
+The Python script below is the same search, for running by hand on your own computer.
+
+
 Searches Google Flights (through SerpApi) on a schedule for flights that match
 `config.yaml`, and sends you a Telegram message when it finds matches. After the
 first message it only messages again when a flight is cheaper than the best one

@@ -1,0 +1,11 @@
+name = "flight-search"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Every 3 hours (UTC). See schedule.searchesPerRun in src/config.js for monthly usage.
+crons = ["0 */3 * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_ID"
