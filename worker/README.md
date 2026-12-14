@@ -11,7 +11,6 @@ You need Node.js installed and a free Cloudflare account.
 ```bash
 cd worker
 npx wrangler login                          # opens the browser to sign in to Cloudflare
-npx wrangler kv namespace create STATE      # copy the id it prints into wrangler.toml
 npx wrangler secret put SERPAPI_KEY         # paste your SerpApi key
 npx wrangler secret put TELEGRAM_BOT_TOKEN  # paste the token from @BotFather
 npx wrangler secret put TELEGRAM_CHAT_ID    # paste your chat id

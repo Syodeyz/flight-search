@@ -1,0 +1,6 @@
+{
+  "name": "flight-search",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.50.0" }
+}
