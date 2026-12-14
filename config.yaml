@@ -19,7 +19,7 @@ passengers:
 cabin: economy              # economy, premium_economy, business, first
 
 budget:
-  max_price: 2000           # total price for ALL passengers, round trip, in the currency below
+  max_price: 2200           # total price for ALL passengers, round trip, in the currency below
   currency: EUR
 
 limits:
@@ -42,6 +42,6 @@ alerts:
   min_improvement: 10
 
 schedule:
-  stop_after: "2027-02-04"  # stop searching after this date (YYYY-MM-DD)
+  stop_after: "2026-12-31"  # stop searching after this date (YYYY-MM-DD)
   # The free SerpApi plan has a monthly search limit (about 250). Runs every 8 hours x 2 searches = ~180 a month.
   max_searches_per_run: 2

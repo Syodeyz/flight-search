@@ -8,7 +8,7 @@ export default {
   },
   passengers: { adults: 2, children: 0, infantsInSeat: 0, infantsOnLap: 0, carryOnBags: 0 },
   cabin: "economy",                            // economy, premium_economy, business, first
-  budget: { maxPrice: 2000, currency: "EUR" }, // total for ALL passengers, round trip
+  budget: { maxPrice: 2200, currency: "EUR" }, // total for ALL passengers, round trip
   limits: {
     maxStops: 1,                               // 0 = nonstop, 1, 2, or "any"
     minLayoverHours: 1,
