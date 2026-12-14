@@ -149,9 +149,15 @@ export default {
   // Open https://<your-worker>.workers.dev/run?token=<RUN_TOKEN> to run a search right now.
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/run" || !env.RUN_TOKEN || url.searchParams.get("token") !== env.RUN_TOKEN)
+    if (!["/run", "/test"].includes(url.pathname) || !env.RUN_TOKEN || url.searchParams.get("token") !== env.RUN_TOKEN)
       return new Response("Not found", { status: 404 });
-    try { return new Response(await run(env)); }
+    try {
+      if (url.pathname === "/test") {
+        await telegram(env, "✅ Flight search is connected. You'll get a message here when a matching flight shows up.");
+        return new Response("Test message sent to Telegram.");
+      }
+      return new Response(await run(env));
+    }
     catch (e) { return new Response("Error: " + e.message, { status: 500 }); }
   },
   _test: { run, datePairs, pickAlerts, render },
