@@ -20,8 +20,10 @@ npx wrangler deploy
 
 ## Test it now
 
-Open `https://flight-search.<your-subdomain>.workers.dev/run?token=<RUN_TOKEN>`
-in a browser. It runs one search and shows what it did. Live logs:
+- `https://flight-search.<your-subdomain>.workers.dev/test?token=<RUN_TOKEN>`
+  sends a test message to Telegram.
+- `https://flight-search.<your-subdomain>.workers.dev/run?token=<RUN_TOKEN>`
+  runs one search now and shows what it did. Live logs:
 `npx wrangler tail`.
 
 ## Change criteria or frequency
