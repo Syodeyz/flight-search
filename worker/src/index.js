@@ -75,7 +75,10 @@ async function search(env, depart, ret) {
   const data = await r.json();
   if (data.error) { console.log(`${depart}/${ret}: ${data.error}`); return []; }
   if (!r.ok) throw new Error(`SerpApi ${r.status}`);
-  return [...(data.best_flights || []), ...(data.other_flights || [])].filter(fits).map((f) => summarize(f, depart, ret));
+  const pi = data.price_insights;
+  const insight = pi ? { level: pi.price_level, range: pi.typical_price_range, lowest: pi.lowest_price } : null;
+  return [...(data.best_flights || []), ...(data.other_flights || [])].filter(fits)
+    .map((f) => ({ ...summarize(f, depart, ret), insight }));
 }
 
 function pickAlerts(state, matches) {
@@ -100,6 +103,8 @@ function render(flights, bestBefore) {
     `${esc(f.route)} · ${esc(f.airlines)}\n` +
     `Out: ${esc(f.departs)} → ${esc(f.arrives)} (${f.hours} h)\n` +
     `Layovers: ${esc(f.layovers.join(", ") || "nonstop")}\n` +
+    (f.insight?.level ? `Google: prices for these dates are <b>${esc(f.insight.level)}</b>` +
+      (f.insight.range ? ` (typical ${f.insight.range[0]}–${f.insight.range[1]} ${cur})` : "") + "\n" : "") +
     `<a href="${esc(f.link)}">View on Google Flights</a>`),
     "<i>Price is the total for all passengers, round trip.</i>"];
   return parts.join("\n\n").slice(0, 4000);

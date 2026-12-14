@@ -1,6 +1,6 @@
 # Flight search on Cloudflare Workers
 
-Runs on Cloudflare's scheduler (cron trigger) every 3 hours, searches Google
+Runs on Cloudflare's scheduler (cron trigger) every 2 hours, searches Google
 Flights via SerpApi for the criteria in `src/config.js`, and sends new or
 cheaper matches to Telegram. What was already sent is stored in Workers KV.
 

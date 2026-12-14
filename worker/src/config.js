@@ -23,9 +23,9 @@ export default {
     minImprovement: 10,                        // only re-alert if at least this much cheaper
   },
   schedule: {
-    stopAfter: "2027-02-04",                   // stop searching after this day
+    stopAfter: "2026-12-31",                   // stop searching after this day
     // Searches per run. With the cron in wrangler.toml this sets your monthly SerpApi use:
-    // runs per day x searchesPerRun x 30 must stay under your plan (free = 250).
+    // every 2 hours x 1 search = 12/day, about 210 searches until Dec 31 (free plan = 250/month).
     searchesPerRun: 1,
   },
 };
