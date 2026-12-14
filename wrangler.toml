@@ -1,6 +1,7 @@
 name = "flight-search"
 main = "worker/src/index.js"
 compatibility_date = "2026-12-01"
+workers_dev = true
 
 [triggers]
 # Every 2 hours. With 1 search per run, each of the 12 date pairs is checked once a day.
