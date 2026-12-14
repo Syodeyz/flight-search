@@ -149,8 +149,12 @@ export default {
   // Open https://<your-worker>.workers.dev/run?token=<RUN_TOKEN> to run a search right now.
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (!["/run", "/test"].includes(url.pathname) || !env.RUN_TOKEN || url.searchParams.get("token") !== env.RUN_TOKEN)
-      return new Response("Not found", { status: 404 });
+    if (!["/run", "/test"].includes(url.pathname))
+      return new Response("Flight search is running. Use /test or /run with ?token=", { status: 404 });
+    if (!env.RUN_TOKEN) return new Response("RUN_TOKEN secret is not set in Cloudflare", { status: 403 });
+    if (url.searchParams.get("token") !== env.RUN_TOKEN) return new Response("Wrong token", { status: 403 });
+    const missing = ["SERPAPI_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"].filter((k) => !env[k]);
+    if (missing.length) return new Response("Missing secrets: " + missing.join(", "), { status: 500 });
     try {
       if (url.pathname === "/test") {
         await telegram(env, "✅ Flight search is connected. You'll get a message here when a matching flight shows up.");
